@@ -73,23 +73,50 @@ body {
   background: rgba(255, 255, 255, 0.3);
 }
 
-/* ──── Sawad two-tone heading ──── */
-.heading-primary {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: #ffffff;
+/* ──── Type ────
+   Tight tracking also closes the gaps between words, so display text gets them back. */
+.font-display {
+  word-spacing: 0.05em;
 }
 
+@layer base {
+  :is(h1, h2, h3, h4) {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ──── Sawad two-tone heading ──── */
+.heading-primary,
 .heading-ghost {
   font-family: var(--font-display), sans-serif;
   font-weight: 900;
   text-transform: uppercase;
-  line-height: 0.9;
+  line-height: 0.92;
   letter-spacing: -0.04em;
+  word-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.heading-ghost {
   color: rgba(255, 255, 255, 0.12);
+}
+
+/* Archivo's wide cut, only where the longest words still fit: h2 from tablets, h1 from desktop */
+@media (width >= 768px) {
+  h2 > * > .heading-primary,
+  h2 > .heading-ghost {
+    font-stretch: 110%;
+  }
+}
+@media (width >= 1024px) {
+  h1 .heading-primary,
+  h1 .heading-ghost {
+    font-stretch: 110%;
+  }
 }
 
 /* ──── Sidebar profile card ──── */

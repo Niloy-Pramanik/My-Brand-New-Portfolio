@@ -30,7 +30,7 @@ export function PageHero({ line1, line2, description, children, aside }: PageHer
       animate="visible"
     >
       <div className="min-w-0 max-md:text-center">
-        <h1 className="text-[clamp(2rem,10vw,3.75rem)] lg:text-[clamp(3rem,5vw,4.5rem)]">
+        <h1 className="text-[clamp(2rem,10vw,3.75rem)] lg:text-[clamp(3rem,4.6vw,4.25rem)]">
           <span className="block overflow-clip"><motion.span variants={maskVariants} className="heading-primary block">{line1}</motion.span></span>
           <span className="block overflow-clip"><motion.span variants={maskVariants} className="heading-ghost block">{line2}</motion.span></span>
         </h1>

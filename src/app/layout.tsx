@@ -12,7 +12,7 @@ import './globals.css';
 const archivo = Archivo({
   variable: '--font-display',
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800', '900'],
+  axes: ['wdth'],
   display: 'swap',
 });
 
