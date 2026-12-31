@@ -1,0 +1,119 @@
+/* Touch screens have no hover, so a `.live` card switches on while it crosses the middle of the screen. */
+.live {
+  --on: 0;
+  --play: paused;
+}
+@media (hover: hover) {
+  .live:is(:hover, :focus-within) { --on: 1; --play: running; }
+}
+@media (hover: none) {
+  .live[data-live] { --on: 1; --play: running; }
+}
+
+/* Outlined app window. The colour panel is set in from the sides and drops past the bottom line. */
+.window-box {
+  container-type: inline-size;
+  height: 100%;
+}
+.window {
+  --r: clamp(22px, 9cqw, 52px);
+  --gap: clamp(8px, 2.7cqw, 18px);
+  --bar: clamp(42px, 13cqw, 68px);
+  --drop: clamp(10px, 3.4cqw, 22px);
+  position: relative;
+  height: 100%;
+  padding: var(--bar) var(--gap) 0;
+}
+.window__bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--bar);
+  padding-inline: calc(var(--gap) + var(--r) * 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+}
+.window__bar svg {
+  height: clamp(13px, 4.4cqw, 24px);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.window__bar svg:last-child {
+  height: clamp(18px, 6.2cqw, 30px);
+}
+.window__bar svg * {
+  vector-effect: non-scaling-stroke;
+}
+.window__bar circle {
+  fill-opacity: var(--on);
+  transition: fill-opacity 300ms ease;
+}
+.window__panel {
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--r);
+  color: #0f0f1c;
+}
+.window__line {
+  position: absolute;
+  inset: 0 0 var(--drop);
+  border: 1.5px solid #ffffff;
+  border-radius: calc(var(--r) * 1.05);
+  pointer-events: none;
+  transform: translateY(calc(var(--on, 0) * var(--drop) * 0.55));
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* White on a dark page, dark on a pale panel */
+.window__line--pale {
+  mix-blend-mode: difference;
+}
+
+/* Profile card: the frame is drawn around it, so the card keeps its own size */
+.profile-window {
+  --r: 28px;
+  --gap: 13px;
+  --bar: 46px;
+  --drop: 16px;
+}
+.profile-window .window__bar {
+  inset: calc(var(--bar) * -1) calc(var(--gap) * -1) auto;
+}
+.profile-window .window__bar svg {
+  height: 14px;
+}
+.profile-window .window__bar svg:last-child {
+  height: 21px;
+}
+.profile-window .window__line {
+  inset: calc(var(--bar) * -1) calc(var(--gap) * -1) var(--drop);
+  border-radius: 38px;
+}
+
+/* Course drawings: the solid parts fill in when the card is live */
+.art-fill {
+  fill: #ffffff;
+  fill-opacity: calc(0.25 + 0.75 * var(--on, 0));
+  transition: fill-opacity 350ms ease;
+}
+.art-body {
+  transform: translateY(calc(var(--on, 0) * -5px)) scale(calc(1 + var(--on, 0) * 0.07));
+  transition: transform 500ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+.live-turn {
+  transform: rotate(calc(var(--on, 0) * 45deg));
+  transition: transform 400ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .window__line,
+  .art-body,
+  .live-turn {
+    transform: none;
+    transition: none;
+  }
+}

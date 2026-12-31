@@ -1,0 +1,205 @@
+/* Inside a project. The page sets --tone, --tone-ink and --accent from the project's cover. */
+.tone {
+  background: var(--tone);
+  color: var(--tone-ink);
+}
+
+/* Jump links */
+.toc ul {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+}
+.toc ul::-webkit-scrollbar {
+  display: none;
+}
+.toc a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1.125rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 300ms ease, color 300ms ease, padding 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.toc a:hover {
+  color: #ffffff;
+}
+@media (width >= 1024px) {
+  .toc {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+  .toc ul {
+    flex-direction: column;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .toc a {
+    width: fit-content;
+    background: transparent;
+    font-size: 1rem;
+    margin-left: -1.125rem;
+  }
+  .toc a[aria-current] {
+    margin-left: 0;
+    background: var(--tone);
+    color: var(--tone-ink);
+    font-weight: 600;
+  }
+}
+
+/* Round arrow that joins the problem card to the solution card */
+.thread-link {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4rem;
+  height: 4rem;
+  margin: -2rem 0 0 -2rem;
+  display: grid;
+  place-items: center;
+  border: 6px solid #161616;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #0f0f1c;
+}
+@media (width < 80rem) {
+  .thread-link svg {
+    rotate: 90deg;
+  }
+}
+
+/* Feature rows */
+.feature-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.125rem 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: color-mix(in srgb, var(--tone-ink) calc(var(--on) * 100%), #ffffff);
+  transition: color 250ms ease;
+}
+.feature-row::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0;
+  border-radius: 1.5rem;
+  background: var(--tone);
+  opacity: var(--on);
+  transform: scaleY(calc(0.4 + 0.6 * var(--on)));
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+.feature-row > * {
+  position: relative;
+  transform: translateX(calc(var(--on) * 0.875rem));
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.feature-row__icon {
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 34%;
+  background: color-mix(in srgb, #0f0f1c calc(var(--on) * 100%), #2a2a2a);
+  color: var(--accent);
+}
+.feature-row__icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  transform: rotate(calc(var(--on) * -10deg)) scale(calc(1 + var(--on) * 0.12));
+  transition: transform 450ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+@media (width >= 768px) {
+  .feature-row {
+    gap: 1.75rem;
+    padding-block: 1.5rem;
+  }
+  .feature-row > * {
+    transform: translateX(calc(var(--on) * 1.5rem));
+  }
+  .feature-row__icon {
+    width: 4rem;
+    height: 4rem;
+  }
+  .feature-row__icon svg {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+/* Technology keys */
+.tech-key {
+  height: 100%;
+  min-height: 8.5rem;
+  padding: 1.125rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-radius: 1.5rem;
+  background: #ffffff;
+  color: #0f0f1c;
+  box-shadow: 0 7px 0 var(--accent);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.tech-key:is(:hover, :active) {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 var(--accent);
+}
+.tone-pale .tech-key {
+  --accent: #e8622c;
+}
+
+/* Paper notes with a folded corner */
+.note {
+  height: 100%;
+  padding: 1.5rem 1.5rem 3rem;
+  color: #0f0f1c;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.55;
+  text-wrap: pretty;
+  border-radius: 1.25rem 1.25rem 0 1.25rem;
+  position: relative;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.25rem), calc(100% - 2.25rem) 100%, 0 100%);
+}
+.note::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-top-left-radius: 0.75rem;
+  background: rgba(15, 15, 28, 0.22);
+}
+@media (width >= 768px) {
+  .note {
+    padding: 2rem 2rem 3.5rem;
+    font-size: 1.1875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc a,
+  .tech-key,
+  .feature-row,
+  .feature-row::before,
+  .feature-row > *,
+  .feature-row__icon svg {
+    transition: none;
+  }
+}

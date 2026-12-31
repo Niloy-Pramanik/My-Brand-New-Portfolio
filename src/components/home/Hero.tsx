@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { PROFILE } from '@/lib/data';
-import { useReveal } from '@/lib/animations';
+import { maskVariants, useReveal } from '@/lib/animations';
 import { Download } from 'lucide-react';
 
 export function Hero() {
@@ -10,33 +10,30 @@ export function Hero() {
 
   return (
     <motion.section 
-      className="pt-8 md:pt-12"
+      className="pt-8 md:pt-12 max-md:text-center"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
     >
-      <motion.h1
-        variants={revealVariants}
-        className="mb-6"
-      >
-        <span className="heading-primary text-[clamp(3rem,8vw,6.5rem)] block">
-          {PROFILE.heroLines[0]}
+      <h1 className="mb-6 text-[clamp(3rem,8vw,6.5rem)]">
+        <span className="block overflow-clip">
+          <motion.span variants={maskVariants} className="heading-primary block">{PROFILE.heroLines[0]}</motion.span>
         </span>
-        <span className="heading-ghost text-[clamp(3rem,8vw,6.5rem)] block">
-          {PROFILE.heroLines[1]}
+        <span className="block overflow-clip">
+          <motion.span variants={maskVariants} className="heading-ghost block">{PROFILE.heroLines[1]}</motion.span>
         </span>
-      </motion.h1>
+      </h1>
 
       <motion.p
         variants={revealVariants}
-        className="text-sawad-muted text-base md:text-lg max-w-lg leading-relaxed mb-8"
+        className="text-sawad-muted text-base md:text-lg max-w-lg max-md:mx-auto max-md:text-pretty leading-relaxed mb-8"
       >
         {PROFILE.tagline}
       </motion.p>
 
       <motion.blockquote
         variants={revealVariants}
-        className="border-l border-sawad-border pl-4 mb-10"
+        className="md:border-l border-sawad-border md:pl-4 mb-10"
       >
         <p className="text-sawad-muted/80 text-sm md:text-base italic mb-1.5">
           &quot;Stay hungry, stay foolish.&quot;

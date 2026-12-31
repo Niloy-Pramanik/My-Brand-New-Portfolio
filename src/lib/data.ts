@@ -53,6 +53,8 @@ export interface Project {
   liveUrl?: string;
   image?: string;
   imageCaption?: string;
+  /** Illustrated scene behind the screenshot, chosen by the type of project. */
+  backdrop: 'network' | 'board' | 'tropical' | 'interview' | 'chat' | 'road' | 'studio';
   overview: string;
   problem: string;
   solution: string;
@@ -66,6 +68,7 @@ export const PROJECTS: Project[] = [
   {
     id: '01',
     slug: 'merit-rp',
+    backdrop: 'network',
     title: 'MERIT-RP',
     subtitle: 'Energy-Efficient and Secure Wireless Sensor Network Routing',
     category: 'Research · Reinforcement Learning · Network Engineering',
@@ -91,6 +94,7 @@ export const PROJECTS: Project[] = [
   {
     id: '02',
     slug: 'goti',
+    backdrop: 'board',
     title: 'Goti',
     subtitle: 'Collaborative Project Management Platform',
     category: 'Software Engineering · Backend Architecture',
@@ -109,6 +113,7 @@ export const PROJECTS: Project[] = [
   {
     id: '03',
     slug: 'coconut-station',
+    backdrop: 'tropical',
     title: 'Coconut Station',
     subtitle: 'Commercial Web Platform',
     category: 'Commercial Web Application · Software Development',
@@ -128,6 +133,7 @@ export const PROJECTS: Project[] = [
   {
     id: '04',
     slug: 'hireme',
+    backdrop: 'interview',
     title: 'HireMe',
     subtitle: 'Recruitment and Online Assessment Platform',
     category: 'Collaborative Software Engineering',
@@ -147,6 +153,7 @@ export const PROJECTS: Project[] = [
   {
     id: '05',
     slug: 'sidechat',
+    backdrop: 'chat',
     title: 'SideChat',
     subtitle: 'Contextual AI Browser Extension',
     category: 'Browser Extension · AI Integration · Software Architecture',
@@ -165,6 +172,7 @@ export const PROJECTS: Project[] = [
   {
     id: '06',
     slug: 'potholegrade-bd',
+    backdrop: 'road',
     title: 'PotholeGrade-BD',
     subtitle: 'Intelligent Road Damage Analysis',
     category: 'Computer Vision · Applied AI · Digital Image Processing',
@@ -183,6 +191,7 @@ export const PROJECTS: Project[] = [
   {
     id: '07',
     slug: 'personal-portfolio',
+    backdrop: 'studio',
     title: 'Personal Portfolio',
     subtitle: 'Professional and Research Showcase',
     category: 'Web Development · Personal Branding',
@@ -240,9 +249,9 @@ export const ACHIEVEMENTS: Achievement[] = [
 ];
 
 export const ACADEMIC_ACHIEVEMENTS = [
-  'Consecutive academic scholarships.',
-  'Achievement of a 4.00 trimester GPA.',
-  'Significant academic improvement through consistent learning and dedication.',
+  { lead: '4.00', detail: 'Trimester GPA achieved.' },
+  { lead: 'Consecutive', detail: 'Academic scholarships earned.' },
+  { lead: 'Improving', detail: 'Significant academic improvement through consistent learning and dedication.' },
 ];
 
 export interface Certificate {
@@ -328,10 +337,16 @@ export const CERTIFICATES: Certificate[] = [
 export interface ToolItem {
   name: string;
   description: string;
+  /** Self-assessed level, 0 to 100, drawn as the bar on the skills page. */
+  level?: number;
+  /** Concrete evidence for concepts, which do not appear in a project's `tech` list. */
+  applied?: { text: string; label: string; href: string };
 }
 
 export interface ToolGroup {
   category: string;
+  /** Where the group sits on the skills page. */
+  tier: 'core' | 'fundamentals' | 'familiar';
   description?: string;
   items: ToolItem[];
 }
@@ -342,83 +357,119 @@ export const slugify = (value: string) =>
 export const TOOLS: ToolGroup[] = [
   { 
     category: 'Core Programming',
+    tier: 'core',
     items: [
-      { name: 'Python', description: 'Applied AI and problem-solving' },
-      { name: 'C++', description: 'Algorithms and research implementation' },
-      { name: 'C', description: 'Programming foundations' },
+      { name: 'Python', description: 'Applied AI and problem-solving', level: 85 },
+      { name: 'C++', description: 'Algorithms and research implementation', level: 80 },
+      { name: 'C', description: 'Programming foundations', level: 75 },
     ]
   },
   { 
     category: 'Backend',
+    tier: 'core',
     items: [
-      { name: 'Java', description: 'Application programming' },
-      { name: 'Spring Boot', description: 'Java backend applications' },
-      { name: 'Flask', description: 'Python web applications' },
-      { name: 'Node.js', description: 'JavaScript runtime' },
+      { name: 'Java', description: 'Application programming', level: 75 },
+      { name: 'Spring Boot', description: 'Java backend applications', level: 70 },
+      { name: 'Flask', description: 'Python web applications', level: 70 },
+      { name: 'Node.js', description: 'JavaScript runtime', level: 55 },
     ]
   },
   {
     category: 'Databases and APIs',
+    tier: 'core',
     items: [
-      { name: 'SQL', description: 'Relational queries' },
-      { name: 'MySQL', description: 'Relational DB' },
-      { name: 'PostgreSQL', description: 'Relational application data' },
-      { name: 'SQLite', description: 'Embedded DB' },
-      { name: 'Relational Database Design', description: 'Schemas and relationships' },
-      { name: 'REST API concepts', description: 'Resources, methods and HTTP' },
+      { name: 'SQL', description: 'Relational queries', level: 80 },
+      { name: 'MySQL', description: 'Relational DB', level: 80 },
+      { name: 'PostgreSQL', description: 'Relational application data', level: 75 },
+      { name: 'SQLite', description: 'Embedded DB', level: 65 },
+      { name: 'Relational Database Design', description: 'Schemas and relationships', level: 75 },
+      { name: 'REST API concepts', description: 'Resources, methods and HTTP', level: 75 },
     ]
   },
   { 
     category: 'Computer Science Fundamentals',
+    tier: 'fundamentals',
     description: 'Academic knowledge developed through coursework and projects.',
     items: [
-      { name: 'Data Structures and Algorithms', description: 'Problem-solving and algorithm analysis' },
-      { name: 'Object-Oriented Programming', description: 'Modularity and object modeling' },
-      { name: 'Database Management Systems', description: 'Relational data and queries' },
-      { name: 'Operating Systems', description: 'Processes, memory and concurrency' },
-      { name: 'Software Engineering', description: 'Requirements, design and development' },
-      { name: 'Computer Networks', description: 'Protocols and communication' },
-      { name: 'Computer Security', description: 'Security principles and threat awareness' },
+      {
+        name: 'Data Structures and Algorithms',
+        description: 'Problem-solving and algorithm analysis',
+        applied: { text: 'Plans relay paths under six-hop and relay-load limits.', label: 'MERIT-RP', href: '/projects/merit-rp' },
+      },
+      {
+        name: 'Object-Oriented Programming',
+        description: 'Modularity and object modeling',
+        applied: { text: 'An adapter factory hides each chat platform behind one shared interface.', label: 'SideChat', href: '/projects/sidechat' },
+      },
+      {
+        name: 'Database Management Systems',
+        description: 'Relational data and queries',
+        applied: { text: 'PostgreSQL schema, versioned migrations and hand-written SQL.', label: 'Goti', href: '/projects/goti' },
+      },
+      {
+        name: 'Operating Systems',
+        description: 'Processes, memory and concurrency',
+        applied: { text: 'Studied within my systems and security coursework.', label: 'Education', href: '/education' },
+      },
+      {
+        name: 'Software Engineering',
+        description: 'Requirements, design and development',
+        applied: { text: '1st Runner-Up, Software Engineering Lab, at the CSE Project Show.', label: 'Awards', href: '/certificates' },
+      },
+      {
+        name: 'Computer Networks',
+        description: 'Protocols and communication',
+        applied: { text: 'A routing protocol for dynamic wireless sensor networks.', label: 'MERIT-RP', href: '/projects/merit-rp' },
+      },
+      {
+        name: 'Computer Security',
+        description: 'Security principles and threat awareness',
+        applied: { text: 'JWT authentication with role-based access for organizations and teams.', label: 'Goti', href: '/projects/goti' },
+      },
     ]
   },
   { 
     category: 'Artificial Intelligence and Machine Learning',
+    tier: 'core',
     items: [
-      { name: 'Reinforcement Learning', description: 'Learning-based decision-making' },
-      { name: 'Q-learning', description: 'Tabular relay-planning research' },
-      { name: 'Machine Learning', description: 'Model development and evaluation' },
-      { name: 'Computer Vision', description: 'Image-based detection and analysis' },
-      { name: 'Digital Image Processing', description: 'Image enhancement and features' },
-      { name: 'OpenCV', description: 'Practical image processing' },
-      { name: 'Scikit-learn', description: 'Classical machine learning' },
+      { name: 'Reinforcement Learning', description: 'Learning-based decision-making', level: 70 },
+      { name: 'Q-learning', description: 'Tabular relay-planning research', level: 75 },
+      { name: 'Machine Learning', description: 'Model development and evaluation', level: 70 },
+      { name: 'Computer Vision', description: 'Image-based detection and analysis', level: 65 },
+      { name: 'Digital Image Processing', description: 'Image enhancement and features', level: 70 },
+      { name: 'OpenCV', description: 'Practical image processing', level: 65 },
+      { name: 'Scikit-learn', description: 'Classical machine learning', level: 65 },
     ]
   },
   { 
     category: 'Emerging Technologies — Familiarity',
-    items: [{ name: 'Retrieval-Augmented Generation (RAG)', description: 'Familiarity with retrieval-grounded AI concepts' }],
+    tier: 'familiar',
+    items: [{ name: 'Retrieval-Augmented Generation (RAG)', description: 'Familiarity with retrieval-grounded AI concepts', level: 40 }],
   },
   {
     category: 'Technologies (Familiar)',
+    tier: 'familiar',
     description: 'Practical project exposure rather than primary expertise.',
     items: [
-      { name: 'JavaScript', description: 'Web interactivity' },
-      { name: 'TypeScript', description: 'Typed JavaScript' },
-      { name: 'React', description: 'UI components' },
-      { name: 'Next.js', description: 'React application framework' },
-      { name: 'Preact', description: 'Lightweight interfaces' },
-      { name: 'HTMX', description: 'Server-driven interactions' },
-      { name: 'Alpine.js', description: 'Client-side interactivity' },
-      { name: 'Tailwind CSS', description: 'Utility-first styling' },
+      { name: 'JavaScript', description: 'Web interactivity', level: 60 },
+      { name: 'TypeScript', description: 'Typed JavaScript', level: 60 },
+      { name: 'React', description: 'UI components', level: 60 },
+      { name: 'Next.js', description: 'React application framework', level: 60 },
+      { name: 'Preact', description: 'Lightweight interfaces', level: 50 },
+      { name: 'HTMX', description: 'Server-driven interactions', level: 50 },
+      { name: 'Alpine.js', description: 'Client-side interactivity', level: 45 },
+      { name: 'Tailwind CSS', description: 'Utility-first styling', level: 65 },
     ]
   },
   { 
     category: 'Development Tools',
+    tier: 'familiar',
     items: [
-      { name: 'VS Code', description: 'Code Editor' },
-      { name: 'PyCharm', description: 'Python IDE' },
-      { name: 'GitHub', description: 'Version Control' },
-      { name: 'Jira', description: 'Project Management' },
-      { name: 'Vercel', description: 'Web deployment' },
+      { name: 'VS Code', description: 'Code Editor', level: 85 },
+      { name: 'PyCharm', description: 'Python IDE', level: 70 },
+      { name: 'GitHub', description: 'Version Control', level: 80 },
+      { name: 'Jira', description: 'Project Management', level: 55 },
+      { name: 'Vercel', description: 'Web deployment', level: 65 },
     ]
   },
 ];
@@ -445,7 +496,14 @@ export const RESEARCH = {
   intro: 'MERIT-RP explores reinforcement learning, energy-aware routing and security in dynamic wireless sensor networks.',
   project: 'MERIT-RP · Final Year Design Project',
   contribution: 'My primary research contribution focuses on designing and implementing the reinforcement learning component for sink-side relay planning using tabular Q-learning. The approach incorporates state abstraction, heuristic routing actions, multi-objective reward formulation and routing constraints to support adaptive relay selection.',
-  highlights: ['75 discrete states', 'Seven routing actions', '400 training episodes per round', 'Multi-objective reward function', 'Residual energy awareness', 'Trust-aware relay selection', 'Link stability consideration', 'Transmission cost consideration', 'Potential-based reward shaping', 'Six-hop planning constraint', 'Three planned flows per relay'],
+  figures: [
+    { value: '75', label: 'discrete states', note: '25 spatial cells × three energy buckets' },
+    { value: '7', label: 'routing actions', note: 'Six forwarding heuristics plus direct transmission' },
+    { value: '400', label: 'episodes per round', note: 'Decaying epsilon-greedy exploration' },
+    { value: '6', label: 'hops at most', note: 'Planning constraint on every relay path' },
+    { value: '3', label: 'flows per relay', note: 'Relay-load limit on planned flows' },
+  ],
+  rewardTerms: ['Residual energy', 'Relay trust', 'Link stability', 'Transmission cost', 'Potential-based shaping'],
   submission: {
     conference: '2027 7th International Conference on Electrical Engineering and Information & Communication Technology',
     id: '2217',
@@ -494,7 +552,8 @@ export const EDUCATION = {
     },
     {
       code: 'CSE 4891',
-      title: 'Data Mining (Ongoing)',
+      title: 'Data Mining',
+      status: 'Ongoing',
       icon: 'dm',
       description: 'Pattern discovery, classification, clustering and knowledge extraction.',
     },

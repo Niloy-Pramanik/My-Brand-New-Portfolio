@@ -3,6 +3,7 @@ import { Archivo, Inter } from 'next/font/google';
 import { Sidebar } from '@/components/site/Sidebar';
 import { Navbar } from '@/components/site/Navbar';
 import { MobilePageTransition } from '@/components/site/MobilePageTransition';
+import { MotionProvider } from '@/components/site/MotionProvider';
 import { Footer } from '@/components/site/Footer';
 import { PROFILE, SITE_TITLE, SITE_DESCRIPTION } from '@/lib/data';
 import { pageMetadata } from '@/lib/metadata';
@@ -31,8 +32,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${archivo.variable} ${inter.variable} h-full antialiased`}>
       <body className="min-h-full bg-sawad-bg text-sawad-text font-sans antialiased">
+        <MotionProvider>
         {/* Main layout: sidebar + content */}
-        <div className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-col lg:flex-row gap-8 lg:gap-10 relative">
+        <div className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-col lg:flex-row gap-8 lg:gap-10 relative overflow-x-clip">
           <Navbar />
 
           {/* Fixed sidebar (desktop only, centered card on mobile) */}
@@ -44,6 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </div>
         <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

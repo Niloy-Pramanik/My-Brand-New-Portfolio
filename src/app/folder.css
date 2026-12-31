@@ -1,0 +1,114 @@
+/* Outlined folder around a picture. Corners scale with the frame's own width. */
+.folder {
+  container-type: inline-size;
+}
+.folder__tab {
+  display: block;
+  width: min(50%, 300px);
+  overflow: visible;
+  translate: 0.75px 0.75px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.5px;
+}
+.folder__tab > * {
+  vector-effect: non-scaling-stroke;
+}
+.folder__tab circle {
+  transition: fill 300ms ease;
+}
+.group:hover .folder__tab circle:nth-of-type(1) { fill: #e8622c; }
+.group:hover .folder__tab circle:nth-of-type(2) { fill: #eaba2b; transition-delay: 60ms; }
+.group:hover .folder__tab circle:nth-of-type(3) { fill: #d4ef6d; transition-delay: 120ms; }
+.folder__body {
+  --r: clamp(16px, 10cqw, 60px);
+  --gap: clamp(4px, 1.6cqw, 10px);
+  padding: var(--gap);
+  border: 1.5px solid #ffffff;
+  border-radius: 0 var(--r) var(--r) var(--r);
+}
+.folder__media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 0 calc(var(--r) - var(--gap)) calc(var(--r) - var(--gap)) calc(var(--r) - var(--gap));
+}
+.folder__label {
+  position: absolute;
+  top: clamp(6px, 3.4cqw, 20px);
+  left: clamp(6px, 3.4cqw, 20px);
+  padding: 0.3em 0.85em;
+  border-radius: 9999px;
+  background: #d4ef6d;
+  color: #0f0f1c;
+  font-size: clamp(9px, 3.7cqw, 16px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.folder--panel .folder__media {
+  aspect-ratio: auto;
+}
+.folder--light .folder__label {
+  background: #1a1a2e;
+  color: #d4ef6d;
+}
+/* Lines the label up with the panel's own padding */
+.folder--panel .folder__label {
+  left: 1.25rem;
+}
+@container (width >= 42rem) {
+  .folder--panel .folder__label {
+    top: 1.75rem;
+    left: 2.5rem;
+  }
+}
+.folder__arrow {
+  position: absolute;
+  right: clamp(6px, 3cqw, 18px);
+  bottom: clamp(6px, 3cqw, 18px);
+  width: clamp(30px, 14cqw, 72px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+  background: #7772ff;
+  color: #ffffff;
+  transition: background-color 300ms ease;
+}
+.folder__arrow svg {
+  width: 60%;
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .folder__arrow {
+  background: #e8622c;
+}
+.group:hover .folder__arrow svg {
+  transform: translate(6%, -8%) rotate(-10deg);
+}
+
+/* Certificate viewer */
+.viewer::backdrop {
+  background: rgba(10, 10, 10, 0.82);
+}
+.viewer[open] {
+  animation: viewer-in 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes viewer-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+}
+
+/* Stickers that follow the mouse. They fade near the top and bottom edges. */
+.sticker-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, #000 5rem, #000 calc(100% - 5rem), transparent);
+}
+.sticker-layer > span {
+  position: absolute;
+  width: clamp(5rem, 9vw, 8rem);
+  opacity: 0;
+}

@@ -1,0 +1,200 @@
+/* Research domains. Narrow: stacked rows that unfold. Wide: strips that widen sideways. */
+.domains-box {
+  container-type: inline-size;
+}
+.domains {
+  display: grid;
+  gap: 0.625rem;
+}
+.domain {
+  --ease: 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  --play: paused;
+  border-radius: 1.75rem;
+  color: #0f0f1c;
+  overflow: hidden;
+}
+.domain[data-open] {
+  --play: running;
+}
+.domain__title {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 1.375rem;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.domain__title button {
+  width: 100%;
+  min-height: 4.25rem;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+.domain__title button:focus-visible {
+  outline: 2px solid #0f0f1c;
+  outline-offset: -8px;
+  border-radius: 1.5rem;
+}
+.domain__title svg {
+  flex-shrink: 0;
+  transition: transform var(--ease), opacity 200ms ease;
+}
+.domain[data-open] .domain__title svg {
+  transform: rotate(135deg);
+}
+.domain__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--ease), opacity 300ms ease;
+}
+.domain[data-open] .domain__body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.domain__inner {
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: 1.25rem;
+}
+.domain__art {
+  width: 100%;
+  max-height: 15rem;
+  margin-block: 0.5rem 1rem;
+}
+.domain__inner p {
+  padding-bottom: 1.5rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@media (width >= 80rem) {
+  .domains {
+    display: flex;
+    height: 30rem;
+  }
+  .domain {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: 2.25rem;
+    transition: flex-grow var(--ease);
+  }
+  .domain[data-open] {
+    flex-grow: 7;
+  }
+  .domain[data-open] .domain__title svg {
+    opacity: 0;
+  }
+  /* The title runs up the strip, then lies flat once there is room */
+  .domain__title {
+    position: absolute;
+    inset: 0;
+    font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+  }
+  .domain__title button {
+    height: 100%;
+    padding: 1.5rem;
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+  .domain__title span {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    white-space: nowrap;
+  }
+  .domain[data-open] .domain__title button {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .domain[data-open] .domain__title span {
+    writing-mode: horizontal-tb;
+    rotate: none;
+    font-size: clamp(1.875rem, 2.6vw, 2.5rem);
+    animation: domain-title 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms backwards;
+  }
+  .domain__body {
+    position: absolute;
+    inset: 5.5rem auto 0 0;
+    /* The open strip's final width, so nothing reflows while it widens */
+    width: calc((100cqw - 3.125rem) * 7 / 12);
+    display: block;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  .domain[data-open] .domain__body {
+    transition: opacity 420ms ease 220ms;
+  }
+  .domain__inner {
+    height: 100%;
+    padding: 0 1.75rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .domain__art {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+  }
+  .domain__inner p {
+    padding-bottom: 0;
+    font-size: 1.125rem;
+  }
+}
+@keyframes domain-title {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+/* Drawings move only while their domain is open */
+.domain .route-flow {
+  animation-play-state: var(--play);
+}
+.signal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: signal 2s ease-out infinite;
+  animation-play-state: var(--play);
+}
+@keyframes signal {
+  from { transform: scale(0.4); opacity: 1; }
+  to { transform: scale(1.15); opacity: 0; }
+}
+.charge {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: charge 2.6s ease-in-out infinite alternate;
+  animation-play-state: var(--play);
+}
+@keyframes charge {
+  to { transform: scaleY(0.72); }
+}
+.weigh {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: weigh 3s ease-in-out infinite alternate;
+  animation-play-state: var(--play);
+}
+@keyframes weigh {
+  from { transform: scale(0.92, 1.12); }
+  to { transform: scale(1.14, 0.88); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .domain,
+  .domain :is(div, svg),
+  .domain[data-open] .domain__body {
+    transition: none;
+  }
+  .domain[data-open] .domain__title span,
+  .signal,
+  .charge,
+  .weigh {
+    animation: none;
+  }
+}

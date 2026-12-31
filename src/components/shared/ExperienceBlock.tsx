@@ -2,14 +2,10 @@ import { EXPERIENCE } from '@/lib/data';
 
 export function ExperienceBlock() {
   return (
-    <div className="p-6 rounded-2xl bg-sawad-surface border border-sawad-border">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h3 className="font-display font-bold text-2xl">{EXPERIENCE.company}</h3>
-          <p className="text-sawad-muted mt-2">{EXPERIENCE.position} · {EXPERIENCE.arrangement}</p>
-        </div>
-        <span className="px-3 py-1.5 rounded-full text-sm text-sawad-accent bg-sawad-accent/10">{EXPERIENCE.status}</span>
-      </div>
+    <div className="expertise-card-coral p-6 md:p-10">
+      <p className="relative font-medium">{EXPERIENCE.arrangement}, {EXPERIENCE.status.toLowerCase()}</p>
+      <h2 className="relative font-display font-black text-4xl md:text-6xl leading-none tracking-tight mt-14 md:mt-24">{EXPERIENCE.company}</h2>
+      <p className="relative text-lg md:text-xl mt-3">{EXPERIENCE.position}</p>
     </div>
   );
 }

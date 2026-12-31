@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import { WindowBar } from '@/components/shared/WindowCard';
 import { PROFILE, SOCIALS } from '@/lib/data';
 import { Mail, Phone } from 'lucide-react';
 
@@ -25,8 +26,8 @@ export function Sidebar() {
   if (pathname !== '/') return null;
 
   return (
-    <aside className="w-full max-w-[340px] xl:max-w-[380px] shrink-0 pt-8 lg:pt-28 mx-auto lg:mx-0">
-      <div className="sticky top-8 z-10">
+    <aside className="w-full max-w-[340px] xl:max-w-[380px] shrink-0 pt-16 lg:pt-36 xl:pt-32 mx-auto lg:mx-0">
+      <div className="live profile-window sticky top-16 z-10">
         <div className="sidebar-card p-6 pb-8 relative overflow-visible">
 
 
@@ -70,6 +71,8 @@ export function Sidebar() {
             ))}
           </div>
         </div>
+        <WindowBar />
+        <span aria-hidden="true" className="window__line window__line--pale" />
       </div>
     </aside>
   );

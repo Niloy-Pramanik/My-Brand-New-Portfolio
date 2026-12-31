@@ -1,9 +1,6 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { ArrowRight, Layers, Layout } from 'lucide-react';
 import Link from 'next/link';
-import { useReveal, VIEWPORT_OFFSET } from '@/lib/animations';
+import { ScrollShift } from '@/components/shared/ScrollShift';
 
 const INTERESTS = [
   {
@@ -11,50 +8,43 @@ const INTERESTS = [
     title: 'WSN, REINFORCEMENT LEARNING, SECURITY',
     href: '/research',
     variant: 'coral' as const,
+    from: -1,
   },
   {
     icon: <Layout size={28} strokeWidth={1.5} />,
     title: 'SOFTWARE ENGINEERING & APPLIED AI',
     href: '/skill',
     variant: 'lime' as const,
+    from: 1,
   },
 ];
 
-const MotionLink = motion.create(Link);
-
+/** Two entry points that close in from either side as they scroll up. */
 export function CapabilityTags() {
-  const { revealVariants, containerVariants } = useReveal();
-
   return (
     <section className="py-6">
-      <motion.div 
-        className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={VIEWPORT_OFFSET}
-      >
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {INTERESTS.map((item) => (
-          <MotionLink
-            key={item.title}
-            href={item.href}
-            variants={revealVariants}
-            className={`expertise-card-${item.variant} p-6 md:p-8 min-h-[180px] flex flex-col justify-between group`}
-          >
-            <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-black/10 mb-8">
-              {item.icon}
-            </div>
-            <div className="flex items-end justify-between">
-              <h3 className="font-display font-bold text-sm md:text-base tracking-wide max-w-[80%]">
-                {item.title}
-              </h3>
-              <span aria-hidden="true" className="w-10 h-10 flex items-center justify-center rounded-lg border border-black/20 hover:bg-black/10 transition-colors shrink-0">
-                <ArrowRight size={18} />
-              </span>
-            </div>
-          </MotionLink>
+          <ScrollShift key={item.title} x={item.from * 90} rotate={item.from * 5}>
+            <Link
+              href={item.href}
+              className={`expertise-card-${item.variant} h-full p-6 md:p-8 min-h-[200px] flex flex-col justify-between group`}
+            >
+              <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-black/10 mb-8">
+                {item.icon}
+              </div>
+              <div className="relative flex items-end justify-between gap-4">
+                <h3 className="font-display font-extrabold text-lg md:text-xl leading-tight text-balance">
+                  {item.title}
+                </h3>
+                <span aria-hidden="true" className="w-11 h-11 flex items-center justify-center rounded-full bg-[#1a1a2e] text-white shrink-0">
+                  <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          </ScrollShift>
         ))}
-      </motion.div>
+      </div>
     </section>
   );
 }

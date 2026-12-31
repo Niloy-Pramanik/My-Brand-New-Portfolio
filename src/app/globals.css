@@ -1,4 +1,10 @@
 @import "tailwindcss";
+@import "./folder.css";
+@import "./form.css";
+@import "./nav.css";
+@import "./window.css";
+@import "./domains.css";
+@import "./project.css";
 
 @theme {
   --color-sawad-bg: #161616;
@@ -97,28 +103,6 @@ body {
 
 
 
-/* ──── Icon nav pill ──── */
-.nav-pill {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 9999px;
-  padding: 0.5rem 1.25rem;
-}
-
-.nav-icon {
-  color: rgba(255, 255, 255, 0.4);
-  transition: color 0.2s ease;
-  position: relative;
-  padding: 0.5rem;
-}
-
-.nav-icon:hover,
-.nav-icon.active {
-  color: #ffffff;
-}
-
-
 /* ──── Expertise cards ──── */
 .expertise-card-coral {
   background: linear-gradient(135deg, #e8734a 0%, #d4551f 100%);
@@ -136,8 +120,26 @@ body {
   overflow: hidden;
 }
 
+.expertise-card-violet {
+  background: linear-gradient(135deg, #8b86ff 0%, #6f69f7 100%);
+  border-radius: 1rem;
+  color: #0f0f1c;
+  position: relative;
+  overflow: hidden;
+}
+
+.expertise-card-gold {
+  background: linear-gradient(135deg, #f2c94a 0%, #dca91a 100%);
+  border-radius: 1rem;
+  color: #1a1a2e;
+  position: relative;
+  overflow: hidden;
+}
+
 .expertise-card-coral::before,
-.expertise-card-lime::before {
+.expertise-card-lime::before,
+.expertise-card-violet::before,
+.expertise-card-gold::before {
   content: '';
   position: absolute;
   top: 0;
@@ -154,104 +156,151 @@ body {
   pointer-events: none;
 }
 
+/* Shared frame for every page except home */
+.page-shell {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+}
+
+/* White counterpart to the coral and lime cards (echoes the profile card) */
+.panel-light {
+  background: #ffffff;
+  border-radius: 1rem;
+  color: #1a1a2e;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ──── Inner-page motion ──── */
+@keyframes tile-drift {
+  to { transform: translateX(-50%); }
+}
+.tile-track {
+  animation: tile-drift 48s linear infinite;
+}
+.tile-track-reverse {
+  animation-direction: reverse;
+  animation-duration: 60s;
+}
+
+@keyframes route-flow {
+  to { stroke-dashoffset: -28; }
+}
+.route-flow {
+  stroke-dasharray: 4 10;
+  animation: route-flow 900ms linear infinite;
+}
+
+/* Colour block with an offset outline that crosses it near the bottom edge */
+.outline-card {
+  --drop: 22px;
+  position: relative;
+  height: 100%;
+  padding: 12px 12px 0;
+  color: #0f0f1c;
+}
+.outline-card__block {
+  height: 100%;
+  border-radius: 40px;
+}
+.outline-card__line {
+  position: absolute;
+  inset: 0 0 var(--drop);
+  border: 1px solid #ffffff;
+  border-radius: 52px;
+  pointer-events: none;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* The outline settles evenly around the block */
+  .outline-card:hover .outline-card__line {
+    transform: translateY(calc(var(--drop) / 2 + 6px));
+  }
+}
+
+/* Home project pile: cards pin only where a whole card fits on screen */
+@media (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .stack-item {
+    position: sticky;
+    top: calc(1rem + var(--i) * 14px);
+  }
+}
+@media (min-height: 640px) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .stack-item {
+    top: calc(6rem + var(--i) * 18px);
+  }
+}
+
+@media (width < 768px) {
+  .scrub-desktop {
+    transform: none !important;
+  }
+}
+
+/* Skill evidence: stacked on touch screens, swapped in on hover where hover exists */
+.swap {
+  display: grid;
+  gap: 0.25rem;
+}
+
+@media (hover: hover) {
+  .swap {
+    gap: 0;
+  }
+  .swap > * {
+    grid-area: 1 / 1;
+    transition: opacity 220ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .swap > :nth-child(2) {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .swap-host:is(:hover, :focus-visible) .swap:has(> :nth-child(2)) > :first-child {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  .swap-host:is(:hover, :focus-visible) .swap > :nth-child(2) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* ──── Section hairline ──── */
 .sawad-hairline {
   border-color: rgba(255, 255, 255, 0.08);
-}
-
-/* ──── Form input ──── */
-.sawad-input {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 0.5rem;
-  color: #ffffff;
-  padding: 0.75rem 1rem;
-  font-size: 0.875rem;
-  transition: border-color 0.2s ease;
-  width: 100%;
-}
-
-.sawad-input::placeholder {
-  color: rgba(255, 255, 255, 0.35);
-}
-
-.sawad-input:focus {
-  outline: none;
-  border-color: rgba(232, 98, 44, 0.5);
-}
-
-/* ──── Submit button ──── */
-.sawad-submit {
-  background: #e8622c;
-  color: #ffffff;
-  border: none;
-  border-radius: 0.5rem;
-  padding: 1rem 2rem;
-  font-weight: 600;
-  font-size: 0.875rem;
-  cursor: pointer;
-  transition: background 0.2s ease, opacity 0.2s ease;
-  width: 100%;
-}
-
-.sawad-submit:hover {
-  background: #d4551f;
-}
-
-.sawad-submit:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Mobile navigation motion stays below the desktop breakpoint. */
-@media (width < 1024px) {
-  .mobile-bottom-nav {
-    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.12);
-  }
-
-  .mobile-nav-indicator {
-    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
-  }
-
-  .mobile-nav-link {
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-    transition: color 180ms ease, transform 160ms ease;
-  }
-
-  .mobile-nav-link:active {
-    transform: scale(0.92);
-  }
-
-  .mobile-nav-icon {
-    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
-  }
-
-  .mobile-nav-link[aria-current] .mobile-nav-icon {
-    color: var(--color-sawad-accent);
-    transform: translateY(-1px);
-  }
 }
 
 @media (width < 1024px) and (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  .mobile-nav-indicator,
-  .mobile-nav-link,
-  .mobile-nav-icon {
-    transition: none;
-  }
-
-  .mobile-nav-link:active,
-  .mobile-nav-link[aria-current] .mobile-nav-icon {
-    transform: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-ping {
+  .animate-ping,
+  .tile-track,
+  .route-flow,
+  .viewer[open] {
     animation: none;
+  }
+
+  .swap > *,
+  .field__label {
+    transition: none;
+  }
+  /* Scroll-linked elements stay in their final state */
+  .scrub {
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
   }
 }

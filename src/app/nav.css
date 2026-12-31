@@ -1,0 +1,175 @@
+/* Page dock: `pill` floats at the top on desktop, `bar` sits under the thumb on phones and tablets. */
+.dock {
+  --glide: 460ms cubic-bezier(0.34, 1.45, 0.64, 1);
+  position: fixed;
+  z-index: 50;
+  background: #222222;
+  box-shadow: 0 0 0 5px #161616, 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+/* The dark gap and fine line repeat the outlined cards */
+.dock::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 29px;
+  pointer-events: none;
+}
+.dock__track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.dock__tile {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / 7);
+  transform: translateX(calc(var(--i) * 100%));
+  transition: transform var(--glide), opacity 200ms ease;
+  pointer-events: none;
+}
+.dock__tile::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: var(--tile-top);
+  width: var(--tile-size);
+  height: var(--tile-size);
+  margin-left: calc(var(--tile-size) / -2);
+  border-radius: 34%;
+  background: var(--tile);
+  /* Keeps the tile readable when a card of the same colour scrolls behind it */
+  box-shadow: 0 0 0 4px #161616;
+  transition: background-color 300ms ease, transform var(--glide);
+}
+.dock__hint {
+  position: absolute;
+  left: 50%;
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  background: var(--tile);
+  box-shadow: 0 0 0 4px #161616;
+  color: #0f0f1c;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, var(--hint-from)) scale(0.8);
+  transition: opacity 160ms ease, transform var(--glide), background-color 300ms ease;
+}
+.dock__track[data-held] .dock__hint {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.dock__link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.72);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.dock__icon {
+  transition: transform var(--glide), color 200ms ease;
+}
+.dock__link[data-on] .dock__icon {
+  color: #0f0f1c;
+}
+
+/* Desktop */
+.dock--pill {
+  --tile-size: 44px;
+  --tile-top: 0px;
+  --hint-from: -10px;
+  top: 1.25rem;
+  left: 50%;
+  width: 24rem;
+  margin-left: -12rem;
+  padding: 6px 10px;
+  border-radius: 9999px;
+}
+.dock--pill::before,
+.dock--pill .dock__tile::before {
+  border-radius: 9999px;
+}
+.dock--pill .dock__hint {
+  top: calc(100% + 18px);
+}
+.dock--pill .dock__link {
+  height: 44px;
+  justify-content: center;
+  border-radius: 9999px;
+}
+.dock--pill .dock__track[data-held] .dock__link[data-on] .dock__icon {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+/* Phones and tablets */
+.dock--bar {
+  --tile-size: 46px;
+  --tile-top: -16px;
+  --hint-from: 14px;
+  bottom: max(0.875rem, env(safe-area-inset-bottom));
+  left: 0.875rem;
+  right: 0.875rem;
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: 0 8px;
+  border-radius: 24px;
+}
+.dock--bar .dock__track {
+  touch-action: none;
+}
+.dock--bar .dock__hint {
+  bottom: calc(100% + 28px);
+}
+.dock--bar .dock__link {
+  height: 60px;
+  padding-top: 12px;
+  gap: 7px;
+}
+.dock--bar .dock__link[data-on] .dock__icon {
+  transform: translateY(-15px) scale(1.1);
+}
+.dock--bar .dock__track[data-held] .dock__tile::before {
+  transform: translateY(-5px) scale(1.12);
+}
+.dock--bar .dock__track[data-held] .dock__link[data-on] .dock__icon {
+  transform: translateY(-20px) scale(1.25);
+}
+.dock__label {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  transition: color 200ms ease;
+}
+.dock__link[data-on] .dock__label {
+  color: #ffffff;
+  font-weight: 600;
+}
+@media (width < 360px) {
+  .dock--bar {
+    left: 0.625rem;
+    right: 0.625rem;
+    padding-inline: 4px;
+  }
+  .dock__label {
+    font-size: 8.5px;
+  }
+}
+
+@media (width < 1024px) {
+  .dock--pill { display: none; }
+}
+@media (width >= 1024px) {
+  .dock--bar { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock :is(span, svg),
+  .dock__tile::before {
+    transition: none;
+  }
+}
