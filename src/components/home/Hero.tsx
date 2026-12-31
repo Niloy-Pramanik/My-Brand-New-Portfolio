@@ -31,17 +31,17 @@ export function Hero() {
         {PROFILE.tagline}
       </motion.p>
 
-      <motion.blockquote
-        variants={revealVariants}
-        className="md:border-l border-sawad-border md:pl-4 mb-10"
-      >
-        <p className="text-sawad-muted/80 text-sm md:text-base italic mb-1.5">
-          &quot;Stay hungry, stay foolish.&quot;
-        </p>
-        <footer className="text-[10px] text-sawad-muted uppercase tracking-widest font-bold">
-          — Steve Jobs
-        </footer>
-      </motion.blockquote>
+      <motion.figure variants={revealVariants} className="mb-10 flex flex-col md:flex-row items-center md:items-start gap-3 md:gap-4">
+        <svg viewBox="0 0 30 24" aria-hidden="true" className="w-7 md:w-8 h-auto shrink-0 fill-sawad-accent md:mt-0.5">
+          <path d="M0 24V13C0 5.5 4.2 1 12 0v5.6C8.6 6.4 7 8.3 7 11h5v13zM18 24V13C18 5.5 22.2 1 30 0v5.6C26.6 6.4 25 8.3 25 11h5v13z" />
+        </svg>
+        <div>
+          <blockquote className="font-display font-extrabold text-[1.375rem] md:text-[1.75rem] leading-[1.1] tracking-[-0.03em] text-white">
+            Stay hungry, stay foolish.
+          </blockquote>
+          <figcaption className="text-sm text-sawad-muted-strong mt-2">Steve Jobs</figcaption>
+        </div>
+      </motion.figure>
 
       <motion.div variants={revealVariants}>
         <a
