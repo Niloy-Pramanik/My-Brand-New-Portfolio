@@ -1,5 +1,3 @@
-import { TRIMESTERS } from '@/lib/trimesters';
-
 /**
  * Central content source.
  * Content combines owner-provided background with repository-verified implementation.
@@ -30,7 +28,7 @@ export const ABOUT = {
   introMarks: ['Data Science', 'software engineering', 'applied AI'],
   journey: {
     title: 'My journey',
-    chart: { value: '4.00', label: 'Trimester GPA', trimesters: TRIMESTERS },
+    end: { value: '4.00', label: 'Trimester GPA' },
     text: 'My academic journey has shaped my approach to learning and personal development. Although I struggled during the early stages of university, consistent effort and a change in my learning approach helped me significantly improve my academic performance, earn consecutive scholarships and achieve a 4.00 trimester GPA.',
   },
   approach: {

@@ -25,7 +25,7 @@ export function AboutCards() {
         <Reveal from="left" className="min-w-0">
           <article className="outline-card">
             <div className="outline-card__block flex flex-col px-5 pt-6 pb-10 @2xl:px-6" style={{ backgroundColor: GOLD }}>
-              <JourneyChart {...ABOUT.journey.chart} />
+              <JourneyChart {...ABOUT.journey.end} />
               <h3 className="font-display font-extrabold text-2xl leading-none tracking-[-0.03em] mt-5">{ABOUT.journey.title}</h3>
               <p className="text-[15px] font-medium leading-[1.6] mt-3">{ABOUT.journey.text}</p>
             </div>

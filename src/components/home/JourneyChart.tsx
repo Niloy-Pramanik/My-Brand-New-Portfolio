@@ -1,46 +1,24 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useMotionTemplate, useScroll, useTransform } from 'framer-motion';
-import type { Trimester } from '@/lib/trimesters';
 
-const LOW = 1.9;
-const HIGH = 4;
-const CGPA_OPACITY = 0.5;
+/** Heights only, 0 at the top and 100 at the bottom: the graph shows the climb, not the grades. */
+const GPA = [83, 50, 48, 95, 65, 75, 30, 0, 12, 0, 48, 25];
+const CGPA = [53, 51, 50, 63, 64, 66, 60, 52, 48, 42, 43, 41];
+/** Every third trimester, starting with the second, opens a new year. */
+const YEARS = [2023, 2024, 2025, 2026];
 
-const top = (value: number) => ((HIGH - value) / (HIGH - LOW)) * 100;
-const show = (value: number, approx?: boolean) => `${approx ? '~' : ''}${value.toFixed(2)}`;
+const LAST = GPA.length - 1;
+const left = (index: number) => (index / LAST) * 100;
+const points = (heights: number[]) => heights.map((height, index) => `${left(index)},${height}`).join(' ');
 
-interface JourneyChartProps {
-  value: string;
-  label: string;
-  trimesters: Trimester[];
-}
-
-/** GPA and CGPA by trimester. The lines draw with the scroll; hover, tap or arrow keys pick a trimester. */
-export function JourneyChart({ value, label, trimesters }: JourneyChartProps) {
+/** The result above a graph of every trimester. The lines draw with the scroll. */
+export function JourneyChart({ value, label }: { value: string; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 60%'] });
   const hidden = useTransform(scrollYProgress, [0, 1], [96, 0]);
-  const clipPath = useMotionTemplate`inset(-24px calc(${hidden}% - 24px) -24px -24px)`;
-
-  const last = trimesters.length - 1;
-  const [active, setActive] = useState(last);
-  const now = trimesters[active];
-  const left = (index: number) => (index / last) * 100;
-  const points = (key: 'gpa' | 'cgpa') => trimesters.map((term, index) => `${left(index)},${top(term[key])}`).join(' ');
-
-  const pick = (event: React.PointerEvent<HTMLDivElement>) => {
-    const box = event.currentTarget.getBoundingClientRect();
-    const index = Math.round(((event.clientX - box.left) / box.width) * last);
-    setActive(Math.min(last, Math.max(0, index)));
-  };
-  const step = (event: React.KeyboardEvent) => {
-    const next = { ArrowLeft: active - 1, ArrowDown: active - 1, ArrowRight: active + 1, ArrowUp: active + 1, Home: 0, End: last }[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    setActive(Math.min(last, Math.max(0, next)));
-  };
+  const clipPath = useMotionTemplate`inset(-12px calc(${hidden}% - 12px) -12px -12px)`;
 
   return (
     <div ref={ref}>
@@ -49,60 +27,30 @@ export function JourneyChart({ value, label, trimesters }: JourneyChartProps) {
           <span className="block font-display font-black text-5xl leading-none tracking-[-0.04em]">{value}</span>
           <span className="block text-sm font-semibold mt-1">{label}</span>
         </p>
-        <div className="w-[6.75rem] text-[13px] leading-tight font-semibold tabular-nums">
-          <p>{now.term}</p>
-          {(['gpa', 'cgpa'] as const).map((key) => (
-            <p key={key} className="flex items-center gap-1.5 mt-1">
-              <span aria-hidden="true" className="w-3 h-[3px] rounded-full bg-current" style={{ opacity: key === 'cgpa' ? CGPA_OPACITY : 1 }} />
-              {key.toUpperCase()}
-              <span className="ml-auto">{show(now[key], key === 'gpa' && now.approx)}</span>
-            </p>
-          ))}
-        </div>
+        <ul aria-hidden="true" className="flex gap-3 pt-1 text-[13px] leading-none font-semibold">
+          <li className="flex items-center gap-1.5"><span className="w-2 h-2 rotate-45 bg-current" />GPA</li>
+          <li className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-white" />CGPA</li>
+        </ul>
       </div>
 
-      <div
-        role="slider"
-        tabIndex={0}
-        aria-label="GPA by trimester"
-        aria-valuemin={0}
-        aria-valuemax={last}
-        aria-valuenow={active}
-        aria-valuetext={`${now.term}: GPA ${now.approx ? 'about ' : ''}${now.gpa.toFixed(2)}, CGPA ${now.cgpa.toFixed(2)}`}
-        onPointerDown={pick}
-        onPointerMove={pick}
-        onPointerLeave={(event) => event.pointerType === 'mouse' && setActive(last)}
-        onKeyDown={step}
-        className="relative mt-8 mx-1.5 h-28 touch-pan-y cursor-crosshair select-none"
-      >
-        <motion.div aria-hidden="true" className="scrub absolute inset-0" style={{ clipPath }}>
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full overflow-visible" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points={points('cgpa')} strokeWidth="2" opacity={CGPA_OPACITY} vectorEffect="non-scaling-stroke" />
-            <polyline points={points('gpa')} strokeWidth="3" vectorEffect="non-scaling-stroke" />
+      <div role="img" aria-label="Line graph of my GPA and CGPA from 2022 to 2026: uneven at first, then a strong climb." className="mx-1.5">
+        <motion.div className="scrub relative mt-6 h-28" style={{ clipPath }}>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full overflow-visible" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points={points(CGPA)} stroke="#ffffff" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+            <polyline points={points(GPA)} stroke="currentColor" strokeWidth="3.5" vectorEffect="non-scaling-stroke" />
           </svg>
-          {trimesters.map((term, index) => (
-            <span
-              key={term.term}
-              className={`absolute -translate-1/2 rounded-full border-[#0f0f1c] transition-[width,height,background-color] duration-200 ${index === active ? 'w-3.5 h-3.5 border-[3px] bg-white' : 'w-2 h-2 border-4 bg-[#0f0f1c]'}`}
-              style={{ left: `${left(index)}%`, top: `${top(term.gpa)}%` }}
-            />
+          {CGPA.map((height, index) => (
+            <span key={index} className="absolute w-2 h-2 -translate-1/2 rounded-full bg-white" style={{ left: `${left(index)}%`, top: `${height}%` }} />
           ))}
-          {trimesters.map((term, index) => term.tag && (
-            <span
-              key={term.term}
-              className={`absolute text-xs leading-none font-bold tabular-nums ${index === 0 ? '-translate-x-1.5' : index === last ? '-translate-x-[calc(100%-0.375rem)]' : '-translate-x-1/2'} ${term.tag === 'above' ? '-mt-[1.375rem]' : 'mt-2.5'}`}
-              style={{ left: `${left(index)}%`, top: `${top(term.gpa)}%` }}
-            >
-              {term.gpa.toFixed(2)}
-            </span>
+          {GPA.map((height, index) => (
+            <span key={index} className="absolute w-2.5 h-2.5 -translate-1/2 rotate-45 bg-[#0f0f1c]" style={{ left: `${left(index)}%`, top: `${height}%` }} />
           ))}
         </motion.div>
-      </div>
-
-      <div aria-hidden="true" className="relative mt-7 mx-1.5 h-6 border-t border-current/25 text-xs font-medium tabular-nums">
-        {trimesters.map((term, index) => term.term.startsWith('Spring') && (
-          <span key={term.term} className="absolute top-1.5 -translate-x-1/2" style={{ left: `${left(index)}%` }}>{term.term.slice(-4)}</span>
-        ))}
+        <div className="relative mt-4 h-6 border-t border-current/25 text-xs font-medium tabular-nums">
+          {YEARS.map((year, index) => (
+            <span key={year} className="absolute top-1.5 -translate-x-1/2" style={{ left: `${left(index * 3 + 1)}%` }}>{year}</span>
+          ))}
+        </div>
       </div>
     </div>
   );
