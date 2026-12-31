@@ -222,6 +222,11 @@ body {
   animation: route-flow 900ms linear infinite;
 }
 
+/* iPhones trim a thin line that sits right on the edge of its layer. This unseen shadow widens the layer. */
+:root {
+  --line-room: 0 0 0 4px rgba(22, 22, 22, 0.01);
+}
+
 /* Colour block with an offset outline that crosses it near the bottom edge */
 .outline-card {
   --drop: 22px;
@@ -240,6 +245,7 @@ body {
   border: 1px solid #ffffff;
   border-radius: 52px;
   pointer-events: none;
+  box-shadow: var(--line-room);
   transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 

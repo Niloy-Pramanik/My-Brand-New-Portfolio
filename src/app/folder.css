@@ -10,6 +10,7 @@
   fill: none;
   stroke: #ffffff;
   stroke-width: 1.5px;
+  box-shadow: var(--line-room);
 }
 .folder__tab > * {
   vector-effect: non-scaling-stroke;
@@ -26,6 +27,7 @@
   padding: var(--gap);
   border: 1.5px solid #ffffff;
   border-radius: 0 var(--r) var(--r) var(--r);
+  box-shadow: var(--line-room);
 }
 .folder__media {
   position: relative;

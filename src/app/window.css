@@ -65,6 +65,7 @@
   border: 1.5px solid #ffffff;
   border-radius: calc(var(--r) * 1.05);
   pointer-events: none;
+  box-shadow: var(--line-room);
   transform: translateY(calc(var(--on, 0) * var(--drop) * 0.55));
   transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
