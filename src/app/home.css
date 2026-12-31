@@ -1,0 +1,80 @@
+/* Smaller frames for the About cards, in step with the profile card */
+.compact .window {
+  --r: 28px;
+  --gap: 12px;
+  --bar: 46px;
+  --drop: 14px;
+}
+.compact .window__bar svg {
+  height: 14px;
+}
+.compact .window__bar svg:last-child {
+  height: 21px;
+}
+.compact .outline-card {
+  --drop: 16px;
+}
+.compact .outline-card__block {
+  border-radius: 28px;
+}
+.compact .outline-card__line {
+  border-radius: 38px;
+}
+
+/* Marker stroke behind a phrase, drawn from the left as the text lights up */
+.marker {
+  padding: 0.02em 0.16em 0.06em;
+  margin-inline: -0.06em 0.02em;
+  border-radius: 0.22em;
+  background: linear-gradient(#ffffff, #ffffff) no-repeat left / 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Phrases stay whole wherever the longest one fits */
+@container (width >= 22rem) {
+  .marker {
+    white-space: nowrap;
+  }
+}
+
+/* One step of "How I work": the tile fills in and the label brightens when the row is live */
+.about-step__tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: 0.75rem;
+  color: color-mix(in srgb, #0f0f1c calc(var(--on) * 100%), #d4ef6d);
+  background: color-mix(in srgb, #d4ef6d calc(var(--on) * 100%), rgba(255, 255, 255, 0.1));
+  transform: rotate(calc(var(--on) * -8deg)) scale(calc(1 + var(--on) * 0.06));
+  transition: color 300ms ease, background-color 300ms ease, transform 400ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+.about-step__label {
+  transform: translateX(calc(var(--on) * 6px));
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Interests pinned at slight angles, straightening under the pointer */
+.interest {
+  rotate: var(--tilt);
+  transition: rotate 400ms cubic-bezier(0.34, 1.45, 0.64, 1), translate 400ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+@media (hover: hover) {
+  .interest:hover {
+    rotate: 0deg;
+    translate: 0 -4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marker {
+    background-size: 100% 100% !important;
+  }
+  .about-step__tile,
+  .about-step__label,
+  .interest {
+    transform: none;
+    transition: none;
+  }
+}

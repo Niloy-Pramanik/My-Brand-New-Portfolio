@@ -10,11 +10,6 @@ export const PROFILE = {
   heroLines: ['SOFTWARE', 'ENGINEER'],
   tagline:
     'Final-year CSE student specializing in Data Science. Aspiring AI Engineer with a passion for problem-solving and continuous learning.',
-  bio: [
-    'I am a final-year Computer Science and Engineering student at United International University, majoring in Data Science, with interests in software engineering, applied AI and solving practical problems through technology.',
-    'My academic journey has shaped my approach to learning and personal development. Although I struggled during the early stages of university, consistent effort and a change in my learning approach helped me significantly improve my academic performance, earn consecutive scholarships and achieve a 4.00 trimester GPA.',
-    'Whenever I commit to a responsibility or project, I dedicate my time and effort to understanding the problem, learning what is necessary and completing the work. I enjoy applying the analytical and problem-solving approaches developed throughout my studies to practical engineering challenges.',
-  ],
   location: 'Dhaka, Bangladesh',
   email: 'niloypramanik126@gmail.com',
   phone: '+880 1796 894 640',
@@ -26,6 +21,23 @@ export const PROFILE = {
 
 export const SITE_TITLE = 'Niloy Pramanik | Software Engineering & Applied AI';
 export const SITE_DESCRIPTION = 'Final-year Computer Science and Engineering student specializing in Data Science, with interests in software engineering, applied AI, reinforcement learning and engineering research.';
+
+export const ABOUT = {
+  intro: 'I am a final-year Computer Science and Engineering student at United International University, majoring in Data Science, with interests in software engineering, applied AI and solving practical problems through technology.',
+  /** Phrases in the intro that get a marker stroke. */
+  introMarks: ['Data Science', 'software engineering', 'applied AI'],
+  journey: {
+    title: 'My journey',
+    end: { value: '4.00', label: 'Trimester GPA' },
+    text: 'My academic journey has shaped my approach to learning and personal development. Although I struggled during the early stages of university, consistent effort and a change in my learning approach helped me significantly improve my academic performance, earn consecutive scholarships and achieve a 4.00 trimester GPA.',
+  },
+  approach: {
+    title: 'How I work',
+    lead: 'Whenever I commit to a responsibility or project, I dedicate my time and effort to:',
+    steps: ['Understanding the problem', 'Learning what is necessary', 'Completing the work'],
+    close: 'I enjoy applying the analytical and problem-solving approaches developed throughout my studies to practical engineering challenges.',
+  },
+};
 
 export const CAREER_INTERESTS = [
   'Software Engineering', 'AI Engineering', 'Applied Machine Learning',

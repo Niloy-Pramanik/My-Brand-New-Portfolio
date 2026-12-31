@@ -1,10 +1,10 @@
+import { AboutCards } from '@/components/home/AboutCards';
 import { Hero } from '@/components/home/Hero';
 import { StatsStrip } from '@/components/home/StatsStrip';
 import { CapabilityTags } from '@/components/home/CapabilityTags';
 import { CareerInterests } from '@/components/home/CareerInterests';
 import { HomeSection } from '@/components/home/HomeSection';
 import { ProjectStack } from '@/components/home/ProjectStack';
-import { ScrollText } from '@/components/shared/ScrollText';
 import { TechHighlight } from '@/components/home/TechHighlight';
 import { WorkTogether } from '@/components/home/WorkTogether';
 import { AchievementsTimeline } from '@/components/shared/AchievementsTimeline';
@@ -13,7 +13,6 @@ import { CertificatesGrid } from '@/components/shared/CertificatesGrid';
 import { AcademicBackground } from '@/components/shared/EducationBlock';
 import { ExperienceBlock } from '@/components/shared/ExperienceBlock';
 import { ScrollShift } from '@/components/shared/ScrollShift';
-import { PROFILE } from '@/lib/data';
 
 export default function Home() {
   return (
@@ -24,7 +23,7 @@ export default function Home() {
       <CapabilityTags />
 
       <HomeSection id="about" line1="ABOUT" line2="ME">
-        <ScrollText paragraphs={PROFILE.bio} className="space-y-6 max-w-3xl text-lg md:text-xl leading-relaxed text-white/90" />
+        <AboutCards />
         <CareerInterests />
       </HomeSection>
 

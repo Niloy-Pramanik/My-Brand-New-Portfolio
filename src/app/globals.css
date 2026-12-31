@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./home.css";
 @import "./folder.css";
 @import "./form.css";
 @import "./nav.css";
@@ -110,12 +111,14 @@ body {
   h2 > * > .heading-primary,
   h2 > .heading-ghost {
     font-stretch: 110%;
+    letter-spacing: -0.03em;
   }
 }
 @media (width >= 1024px) {
   h1 .heading-primary,
   h1 .heading-ghost {
     font-stretch: 110%;
+    letter-spacing: -0.03em;
   }
 }
 

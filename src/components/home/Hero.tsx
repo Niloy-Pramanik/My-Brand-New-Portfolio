@@ -17,10 +17,10 @@ export function Hero() {
     >
       <h1 className="mb-6 text-[clamp(3rem,8vw,6.5rem)]">
         <span className="block overflow-clip">
-          <motion.span variants={maskVariants} className="heading-primary block">{PROFILE.heroLines[0]}</motion.span>
+          <motion.span variants={maskVariants} className="heading-primary block min-[360px]:tracking-[-0.025em]!">{PROFILE.heroLines[0]}</motion.span>
         </span>
         <span className="block overflow-clip">
-          <motion.span variants={maskVariants} className="heading-ghost block">{PROFILE.heroLines[1]}</motion.span>
+          <motion.span variants={maskVariants} className="heading-ghost block min-[360px]:tracking-[-0.025em]!">{PROFILE.heroLines[1]}</motion.span>
         </span>
       </h1>
 

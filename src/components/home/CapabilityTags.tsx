@@ -25,16 +25,16 @@ export function CapabilityTags() {
     <section className="py-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {INTERESTS.map((item) => (
-          <ScrollShift key={item.title} x={item.from * 90} rotate={item.from * 5}>
+          <ScrollShift key={item.title} className="@container" x={item.from * 90} rotate={item.from * 5}>
             <Link
               href={item.href}
-              className={`expertise-card-${item.variant} h-full p-6 md:p-8 min-h-[200px] flex flex-col justify-between group`}
+              className={`expertise-card-${item.variant} rounded-[1.75rem]! h-full p-5 @[19rem]:p-6 @[24rem]:p-7 min-h-[200px] flex flex-col justify-between group`}
             >
-              <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-black/10 mb-8">
+              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-black/10 mb-8">
                 {item.icon}
               </div>
-              <div className="relative flex items-end justify-between gap-4">
-                <h3 className="font-display font-extrabold text-lg md:text-xl leading-tight text-balance">
+              <div className="relative flex items-end justify-between gap-3">
+                <h3 className="font-display font-extrabold text-base @[19rem]:text-lg @[24rem]:text-xl leading-tight text-balance">
                   {item.title}
                 </h3>
                 <span aria-hidden="true" className="w-11 h-11 flex items-center justify-center rounded-full bg-[#1a1a2e] text-white shrink-0">
