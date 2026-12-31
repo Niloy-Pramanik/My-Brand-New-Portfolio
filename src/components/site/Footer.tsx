@@ -72,12 +72,11 @@ export function Footer() {
               <stop offset="100%" stopColor="#161616" />
             </linearGradient>
           </defs>
+          {/* Squeezed with a transform: Safari cuts off gradient text that uses textLength. */}
           <text
-            x="500"
             y="140"
+            transform="translate(500 0) scale(0.8094 1)"
             textAnchor="middle"
-            textLength="980"
-            lengthAdjust="spacingAndGlyphs"
             fontSize="150"
             className="font-display font-black"
             fill="url(#footer-wordmark-gradient)"
