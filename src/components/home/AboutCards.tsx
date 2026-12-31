@@ -1,5 +1,5 @@
 import { BookOpen, Check, Search } from 'lucide-react';
-import { JourneyLine } from '@/components/home/JourneyLine';
+import { JourneyChart } from '@/components/home/JourneyChart';
 import { Live } from '@/components/shared/Live';
 import { Reveal } from '@/components/shared/Reveal';
 import { ScrollText } from '@/components/shared/ScrollText';
@@ -25,7 +25,7 @@ export function AboutCards() {
         <Reveal from="left" className="min-w-0">
           <article className="outline-card">
             <div className="outline-card__block flex flex-col px-5 pt-6 pb-10 @2xl:px-6" style={{ backgroundColor: GOLD }}>
-              <JourneyLine {...ABOUT.journey.end} />
+              <JourneyChart {...ABOUT.journey.chart} />
               <h3 className="font-display font-extrabold text-2xl leading-none tracking-[-0.03em] mt-5">{ABOUT.journey.title}</h3>
               <p className="text-[15px] font-medium leading-[1.6] mt-3">{ABOUT.journey.text}</p>
             </div>
@@ -43,7 +43,7 @@ export function AboutCards() {
                   const Icon = STEP_ICONS[index];
                   return (
                     <li key={step} className="border-b border-white/10 last:border-0">
-                      <Live zone="row" className="flex items-center gap-3.5 py-2">
+                      <Live zone="row" className="flex items-center gap-3.5 py-2 @3xl:py-6">
                         <span className="about-step__tile"><Icon size={18} strokeWidth={2.2} aria-hidden="true" /></span>
                         <span className="about-step__label font-display font-bold text-[1.0625rem] leading-tight tracking-tight">{step}</span>
                       </Live>
